@@ -1,6 +1,6 @@
 # Technical Outline
 
-This outline is intentionally high-level. Technology choices are deferred (see the last section). Everything here is planned, not implemented.
+This outline is intentionally high-level. Stack decisions and remaining open items are listed near the end. Everything here is planned, not implemented.
 
 ## Responsibilities
 
@@ -66,17 +66,30 @@ Credentials live only in server-side configuration, are never sent to the client
 
 ## Single server-side agent interface
 
-One server-side interface is the only place the server asks for a reply. Conceptually: given a conversation ID and its message history, return the reply text for one user message. The chat endpoint depends only on this interface, so the provider behind it can change and future capabilities can be added behind it without changing the client contract or message IDs. No plugin system, tool definitions, or multi-step behavior are defined now.
+One server-side interface is the only place the server asks for a reply. Conceptually: given a conversation ID and its message history, return the reply text for one user message. The chat endpoint depends only on this interface, so the provider behind it (OpenAI for now) can change and future capabilities can be added behind it without changing the client contract or message IDs. No plugin system, tool definitions, or multi-step behavior are defined now.
 
-## Deferred decisions
+## Stack decisions
 
-Not chosen yet; do not treat any as settled:
+Chosen in Step 2 (decisions only; nothing is implemented):
 
-- Frontend framework
-- Server framework
-- Hosting
-- Database
-- AI provider and model
-- Authentication approach
+| Area | Decision |
+| --- | --- |
+| Frontend | Vite + React + TypeScript, built as a PWA |
+| Server | Hono (TypeScript) API |
+| Hosting | Vercel (HTTPS by default, satisfying the secure-origin need for installability) |
+| Database | Postgres via Neon |
+| AI provider | OpenAI API, called only from the server |
+| Authentication | Anonymous device ID, no accounts |
+
+**Authentication detail.** The server issues a random, unguessable device ID on first use; the client stores it and sends it with each request. The one conversation is owned by that ID, and the server rejects requests for conversations the ID does not own. Known limitation: clearing site data or switching device starts a new empty conversation, and the old one is not recoverable. Real accounts are a future decision.
+
+**AI provider detail.** The specific OpenAI model is not chosen. It is a server-side configuration value, never exposed in the UI and never chosen by the user. The agent interface stays provider-neutral so the provider can change later.
+
+## Still deferred
+
+- Specific OpenAI model
+- Exact Vercel runtime/function configuration for Hono
+- Whether the client keeps a local copy of the conversation for offline viewing
+- Real accounts and cross-device conversations
 
 Related: [README](../README.md), [product brief](product-brief.md), [acceptance criteria](acceptance-criteria.md).

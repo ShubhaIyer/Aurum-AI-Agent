@@ -32,8 +32,13 @@ These are targets for the first feature, written to be testable. They are not re
 
 ## AI credential protection
 - AC-17: Client bundles, network responses, and client-visible storage contain no AI credentials.
-- AC-18: The client makes no requests to the AI provider's host; all AI calls originate from the server.
+- AC-18: The client makes no requests to OpenAI's hosts; all AI calls originate from the server.
 - AC-19: The repository contains no committed credentials.
+
+## Identity
+- AC-25: A request without a valid device ID cannot read or write a conversation.
+- AC-26: A device ID cannot read or write a conversation owned by another device ID.
+- AC-27: Clearing site data starts a new empty conversation (documented limitation, not a bug).
 
 ## Out-of-scope features are absent
 - AC-20: No UI or API for tools, autonomous actions, or multi-step execution; each user message yields at most one reply.

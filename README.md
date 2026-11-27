@@ -20,9 +20,9 @@ One text-chat screen with one persistent conversation:
 
 Agent tools, autonomous actions, multi-step execution, long-term memory beyond the saved conversation, multiple conversations, file uploads, voice, image input, model selection in the UI, and offline AI replies.
 
-## Undecided
+## Chosen stack (decided, not yet built)
 
-Frontend framework, server framework, hosting, database, AI provider/model, and authentication approach have not been chosen.
+Vite + React + TypeScript PWA; Hono API; Vercel hosting; Neon Postgres; OpenAI API (server-side only); anonymous device ID for identity. The specific OpenAI model is not yet chosen. Details and open items are in the technical outline.
 
 ## Documents
 
@@ -35,4 +35,5 @@ Frontend framework, server framework, hosting, database, AI provider/model, and 
 | Area | State |
 | --- | --- |
 | Documentation (this set) | Written |
+| Stack decisions | Recorded in the technical outline |
 | PWA shell, chat UI, server, storage, AI integration | Planned, not implemented |
